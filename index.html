@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A or An? – English Practice</title>
+  <style>
+    :root {
+      --ink: #203047;
+      --muted: #5d6b7c;
+      --blue: #2457a6;
+      --blue-light: #eaf1ff;
+      --green: #18794e;
+      --green-light: #e8f6ef;
+      --red: #b42318;
+      --red-light: #fff0ee;
+      --line: #dce4ee;
+      --paper: #ffffff;
+      --bg: #f4f7fb;
+      --gold: #fff5d9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #173c75, #3274bd);
+      color: white;
+      padding: 42px 20px 36px;
+      text-align: center;
+    }
+    header .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: .13em;
+      font-size: .78rem;
+      font-weight: 700;
+      opacity: .85;
+    }
+    h1 { margin: 8px 0 6px; font-size: clamp(2rem, 5vw, 3rem); }
+    header p { margin: 0 auto; max-width: 650px; opacity: .95; }
+    main { width: min(900px, calc(100% - 30px)); margin: 28px auto 55px; }
+    section, .intro-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px;
+      margin: 18px 0;
+      box-shadow: 0 5px 18px rgba(29, 55, 90, .045);
+    }
+    h2 { margin: 0 0 12px; font-size: 1.45rem; }
+    h3 { margin: 18px 0 6px; font-size: 1.05rem; }
+    p { margin: 8px 0 12px; }
+    .lead { color: var(--muted); font-size: 1.04rem; }
+    .rule-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 18px 0; }
+    .rule {
+      border-radius: 12px;
+      padding: 16px;
+      background: #f7f9fc;
+      border: 1px solid var(--line);
+    }
+    .rule strong { display: block; font-size: 1.4rem; color: var(--blue); margin-bottom: 4px; }
+    .example {
+      background: var(--blue-light);
+      border-left: 4px solid var(--blue);
+      padding: 12px 15px;
+      border-radius: 8px;
+      margin: 12px 0;
+    }
+    .tip {
+      background: var(--gold);
+      border-left: 4px solid #d69e18;
+      border-radius: 8px;
+      padding: 12px 15px;
+      margin-top: 14px;
+    }
+    .quiz-top {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 12px; flex-wrap: wrap; margin-bottom: 14px;
+    }
+    .score {
+      background: var(--blue-light); color: var(--blue);
+      padding: 7px 12px; border-radius: 999px; font-weight: 700;
+    }
+    .question {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      margin: 13px 0;
+      background: #fff;
+    }
+    .question p { font-size: 1.06rem; font-weight: 600; margin: 0 0 10px; }
+    .blank { color: var(--blue); letter-spacing: .08em; }
+    .choices { display: flex; gap: 9px; flex-wrap: wrap; }
+    button {
+      font: inherit; cursor: pointer; border: 1px solid #b9c7d8;
+      border-radius: 9px; padding: 8px 18px; background: white; color: var(--ink);
+      font-weight: 700; transition: .15s ease;
+    }
+    button:hover { border-color: var(--blue); background: var(--blue-light); }
+    button:focus-visible, select:focus-visible { outline: 3px solid #9bbcff; outline-offset: 2px; }
+    .choice:disabled { cursor: default; opacity: 1; }
+    .choice.correct { background: var(--green-light); border-color: #83c6a4; color: var(--green); }
+    .choice.incorrect { background: var(--red-light); border-color: #e5a29d; color: var(--red); }
+    .feedback { min-height: 25px; margin-top: 9px; font-weight: 700; font-size: .95rem; }
+    .feedback.good { color: var(--green); }
+    .feedback.bad { color: var(--red); }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+    .primary { background: var(--blue); color: white; border-color: var(--blue); }
+    .primary:hover { background: #194783; color: white; }
+    .secondary { background: #f7f9fc; }
+    .note { color: var(--muted); font-size: .92rem; }
+    footer { text-align: center; color: var(--muted); padding: 0 15px 28px; font-size: .9rem; }
+    @media (max-width: 620px) {
+      .rule-grid { grid-template-columns: 1fr; }
+      section, .intro-card { padding: 18px; }
+      header { padding: 32px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">English grammar practice</div>
+    <h1>A or An?</h1>
+    <p>Learn the rule, look at the examples, and practise choosing the correct article.</p>
+  </header>
+
+  <main>
+    <div class="intro-card">
+      <h2>1. The rule</h2>
+      <p class="lead">In English, we use <strong>a</strong> and <strong>an</strong> before a singular countable noun when we talk about one thing or person, but not a specific one.</p>
+      <div class="rule-grid">
+        <div class="rule">
+          <strong>A</strong>
+          Use <b>a</b> before a <b>consonant sound</b>.
+          <div class="example">a dog · a book · a teacher<br>a house · a university</div>
+        </div>
+        <div class="rule">
+          <strong>An</strong>
+          Use <b>an</b> before a <b>vowel sound</b> (a, e, i, o, u).
+          <div class="example">an apple · an egg · an insect<br>an orange · an umbrella</div>
+        </div>
+      </div>
+
+      <h3>2. Listen to the sound – not just the first letter!</h3>
+      <p>The important thing is the <strong>first sound</strong> of the next word. Sometimes the first letter can be misleading.</p>
+      <div class="example">
+        <b>a university</b> – “university” begins with a <i>y</i> sound (/juː/).<br>
+        <b>a European country</b> – “European” begins with a <i>y</i> sound.<br>
+        <b>an hour</b> – the <i>h</i> is silent, so the word begins with a vowel sound.<br>
+        <b>an honest person</b> – the <i>h</i> is silent.
+      </div>
+
+      <h3>3. More examples</h3>
+      <ul>
+        <li>She has <b>a</b> new bicycle.</li>
+        <li>He ate <b>an</b> orange.</li>
+        <li>We waited for <b>an</b> hour.</li>
+        <li>My brother wants to be <b>a</b> doctor.</li>
+        <li>It was <b>an</b> interesting film.</li>
+      </ul>
+      <div class="tip"><b>Remember:</b> Say the word aloud if you are unsure. Choose <i>a</i> or <i>an</i> by the sound you hear at the beginning.</div>
+    </div>
+
+    <section id="practice">
+      <div class="quiz-top">
+        <div>
+          <h2>4. Your turn!</h2>
+          <p class="note">Choose <b>a</b> or <b>an</b> for each sentence. You get instant feedback.</p>
+        </div>
+        <div class="score" aria-live="polite">Correct: <span id="score">0</span> / <span id="answered">0</span></div>
+      </div>
+      <div id="questions"></div>
+      <div class="actions">
+        <button class="primary" id="resetBtn" type="button">Start again</button>
+        <button class="secondary" id="showBtn" type="button">Show the answers</button>
+      </div>
+      <p class="note" id="summary" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer>Keep practising – you are getting better every time!</footer>
+
+  <script>
+    const exercises = [
+      { before: "I have", after: " dog.", answer: "a", why: "“Dog” begins with the consonant sound /d/, so we use a." },
+      { before: "She eats", after: " apple every day.", answer: "an", why: "“Apple” begins with a vowel sound, so we use an." },
+      { before: "He is", after: " teacher.", answer: "a", why: "“Teacher” begins with the consonant sound /t/." },
+      { before: "We saw", after: " elephant at the zoo.", answer: "an", why: "“Elephant” begins with a vowel sound." },
+      { before: "It is", after: " interesting book.", answer: "an", why: "“Interesting” begins with the vowel sound /ɪ/." },
+      { before: "She lives in", after: " house near the school.", answer: "a", why: "“House” begins with the consonant sound /h/." },
+      { before: "I waited for", after: " hour.", answer: "an", why: "The h in “hour” is silent. The first sound is a vowel sound." },
+      { before: "He studies at", after: " university.", answer: "a", why: "“University” begins with a /y/ sound, which is a consonant sound." },
+      { before: "That is", after: " orange umbrella.", answer: "an", why: "“Orange” begins with a vowel sound." },
+      { before: "My dad drives", after: " European car.", answer: "a", why: "“European” begins with a /y/ sound." },
+      { before: "She is", after: " honest girl.", answer: "an", why: "The h in “honest” is silent, so the word begins with a vowel sound." },
+      { before: "He wants to be", after: " doctor.", answer: "a", why: "“Doctor” begins with the consonant sound /d/." },
+      { before: "I saw", after: " owl in the tree.", answer: "an", why: "“Owl” begins with a vowel sound." },
+      { before: "Can I have", after: " sandwich, please?", answer: "a", why: "“Sandwich” begins with the consonant sound /s/." },
+      { before: "It was", after: " amazing day.", answer: "an", why: "“Amazing” begins with a vowel sound." }
+    ];
+
+    const container = document.getElementById("questions");
+    const scoreEl = document.getElementById("score");
+    const answeredEl = document.getElementById("answered");
+    const summaryEl = document.getElementById("summary");
+    const state = exercises.map(() => ({ answered: false, correct: false }));
+
+    function updateScore() {
+      const answered = state.filter(item => item.answered).length;
+      const correct = state.filter(item => item.correct).length;
+      scoreEl.textContent = correct;
+      answeredEl.textContent = answered;
+      if (answered === exercises.length) {
+        summaryEl.textContent = `You finished! You got ${correct} out of ${exercises.length} correct. ${correct === exercises.length ? "Excellent work!" : "Have another try and see if you can improve your score."}`;
+      } else {
+        summaryEl.textContent = "";
+      }
+    }
+
+    function choose(index, choice) {
+      const item = exercises[index];
+      const status = state[index];
+      if (status.answered) return;
+      status.answered = true;
+      status.correct = choice === item.answer;
+
+      const question = container.children[index];
+      const buttons = question.querySelectorAll("button.choice");
+      buttons.forEach(button => {
+        button.disabled = true;
+        if (button.dataset.choice === item.answer) button.classList.add("correct");
+        else if (button.dataset.choice === choice) button.classList.add("incorrect");
+      });
+
+      const feedback = question.querySelector(".feedback");
+      if (status.correct) {
+        feedback.textContent = "Correct! " + item.why;
+        feedback.className = "feedback good";
+      } else {
+        feedback.textContent = `Not quite. The correct answer is “${item.answer}”. ${item.why}`;
+        feedback.className = "feedback bad";
+      }
+      updateScore();
+    }
+
+    function render() {
+      container.innerHTML = "";
+      exercises.forEach((item, index) => {
+        const card = document.createElement("div");
+        card.className = "question";
+        const number = document.createElement("p");
+        number.innerHTML = `${index + 1}. ${item.before} <span class="blank">_____</span>${item.after}`;
+        const choices = document.createElement("div");
+        choices.className = "choices";
+        ["a", "an"].forEach(choice => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "choice";
+          button.textContent = choice;
+          button.dataset.choice = choice;
+          button.addEventListener("click", () => choose(index, choice));
+          choices.appendChild(button);
+        });
+        const feedback = document.createElement("div");
+        feedback.className = "feedback";
+        feedback.setAttribute("aria-live", "polite");
+        card.append(number, choices, feedback);
+        container.appendChild(card);
+      });
+      updateScore();
+    }
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      state.forEach(item => { item.answered = false; item.correct = false; });
+      render();
+    });
+
+    document.getElementById("showBtn").addEventListener("click", () => {
+      exercises.forEach((item, index) => {
+        if (!state[index].answered) choose(index, item.answer);
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>
